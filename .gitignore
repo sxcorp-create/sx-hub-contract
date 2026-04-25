@@ -11,8 +11,9 @@ venv/
 
 # TypeScript
 node_modules/
-dist/
 *.tsbuildinfo
+# dist/ esta committed para permitir consumo via "npm install git+https://..."
+# sem precisar build hook no consumidor.
 
 # OS
 .DS_Store

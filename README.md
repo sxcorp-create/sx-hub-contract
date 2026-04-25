@@ -12,8 +12,9 @@ schemas/                     Fonte canônica (JSON Schema 2020-12)
   entities/                  7 entidades: Cliente, Membro, Conversa, Mensagem,
                              Pedido, Documento, Carteira
   events/                    13 eventos v1 + envelope comum
+src/                         TypeScript source (Zod) — pacote npm @sx/hub-contract
+dist/                        Build dual ESM + CJS (committed)
 python/                      Implementação de referência Pydantic v2
-typescript/                  Implementação de referência Zod
 ```
 
 ## Como adotar
@@ -21,8 +22,7 @@ typescript/                  Implementação de referência Zod
 ### Em SX Desk (Python / FastAPI)
 
 ```bash
-cd ~/sx-desk/apps/api
-.venv/bin/pip install -e ../../../sx-hub-contract/python
+pip install "sx-hub-contract @ git+https://github.com/sxcorp-create/sx-hub-contract.git@main#subdirectory=python"
 ```
 
 ```python
@@ -33,18 +33,18 @@ from sx_hub_contract.enums import SistemaCliente, StatusContrato, Canal
 cliente = Cliente.model_validate(payload)
 ```
 
-### Em SX Flow (TypeScript / Express)
+### Em SX Flow ou outro consumidor TypeScript / Node
 
 ```bash
-cd ~/Desktop/voucher-processor
-npm install file:../../sx-hub-contract/typescript
+npm install git+https://github.com/sxcorp-create/sx-hub-contract.git
 ```
 
 ```ts
-import { Cliente, Conversa, EventoV1 } from "@sx/hub-contract";
+import { Cliente, EventoV1 } from "@sx/hub-contract";   // ESM
+// ou:
+const { Cliente } = require("@sx/hub-contract");        // CJS
 
 const cliente = Cliente.parse(payload);
-const evento = EventoV1.parse(envelope);  // discriminated union
 ```
 
 ## Princípios
