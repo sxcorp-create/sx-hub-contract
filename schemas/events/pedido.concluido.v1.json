@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sxcorp.com.br/hub/events/pedido.concluido.v1.json",
+  "title": "pedido.concluido.v1",
+  "type": "object",
+  "required": ["evento_id", "tipo", "ocorrido_em", "origem", "dados"],
+  "additionalProperties": false,
+  "properties": {
+    "evento_id": { "type": "string", "format": "uuid" },
+    "tipo": { "const": "pedido.concluido.v1" },
+    "ocorrido_em": { "type": "string", "format": "date-time" },
+    "origem": { "type": "string", "enum": ["sx-desk", "sx-flow"] },
+    "trace_id": { "type": ["string", "null"], "format": "uuid" },
+    "dados": {
+      "type": "object",
+      "required": ["pedido_id", "concluido_em", "concluido_por"],
+      "additionalProperties": false,
+      "properties": {
+        "pedido_id": { "type": "string", "format": "uuid" },
+        "concluido_em": { "type": "string", "format": "date-time" },
+        "concluido_por": { "type": "string", "format": "uuid" }
+      }
+    }
+  }
+}

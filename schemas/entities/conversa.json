@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sxcorp.com.br/hub/entities/conversa.json",
+  "title": "Conversa",
+  "description": "Thread de comunicacao com o cliente em qualquer canal.",
+  "type": "object",
+  "required": [
+    "conversa_id",
+    "canal",
+    "status",
+    "prioridade",
+    "criada_em",
+    "atualizada_em"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "conversa_id": { "type": "string", "format": "uuid" },
+    "cliente_id": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{14}$",
+      "description": "Pode ser nulo ate identificacao do cliente"
+    },
+    "canal": {
+      "type": "string",
+      "enum": [
+        "EMAIL",
+        "WHATSAPP",
+        "VOZ",
+        "WEB_CHAT",
+        "INSTAGRAM_DM",
+        "FACEBOOK_DM",
+        "FORMULARIO_INTERNO"
+      ]
+    },
+    "assunto": { "type": ["string", "null"] },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ABERTA",
+        "AGUARDANDO_CLIENTE",
+        "AGUARDANDO_INTERNO",
+        "RESOLVIDA",
+        "FECHADA"
+      ]
+    },
+    "prioridade": {
+      "type": "string",
+      "enum": ["BAIXA", "NORMAL", "ALTA", "CRITICA"]
+    },
+    "atribuido_a": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "membro_id do atribuido"
+    },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "criada_em": { "type": "string", "format": "date-time" },
+    "atualizada_em": { "type": "string", "format": "date-time" },
+    "fechada_em": { "type": ["string", "null"], "format": "date-time" },
+    "referencias_externas": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zoho_ticket_id": { "type": ["string", "null"] },
+        "zoho_ticket_number": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sxcorp.com.br/hub/entities/carteira.json",
+  "title": "Carteira",
+  "description": "Espelho 1:1 da Lista ClickUp 901325193934. Define como faturamos cada cliente.",
+  "type": "object",
+  "required": [
+    "carteira_id",
+    "cliente_id",
+    "dono_carteira_id",
+    "regra_ciclo",
+    "tipos_documento",
+    "atualizado_em"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "carteira_id": { "type": "string", "format": "uuid" },
+    "cliente_id": { "type": "string", "pattern": "^[0-9]{14}$" },
+    "dono_carteira_id": { "type": "string", "format": "uuid" },
+    "regra_ciclo": {
+      "type": "string",
+      "enum": [
+        "DIARIO",
+        "SEMANAL",
+        "DECENDIAL",
+        "QUINZENAL",
+        "MENSAL",
+        "VERIFICAR_PASTA"
+      ]
+    },
+    "tipos_documento": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "FT",
+          "NFE",
+          "CERT",
+          "DEC",
+          "MED",
+          "COMP",
+          "BOL",
+          "EMP",
+          "CRC"
+        ]
+      },
+      "minItems": 1
+    },
+    "servicos": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["TKT", "HTL", "CAR", "OUT", "TRF", "SEG", "ROD"]
+      }
+    },
+    "taxa_agenciamento_brl": {
+      "type": ["string", "null"],
+      "pattern": "^-?[0-9]+\\.[0-9]{2}$"
+    },
+    "prazo_vencimento_dias": { "type": ["integer", "null"], "minimum": 0 },
+    "emails_faturamento": {
+      "type": "array",
+      "items": { "type": "string", "format": "email" }
+    },
+    "emails_autorizadores": {
+      "type": "array",
+      "items": { "type": "string", "format": "email" }
+    },
+    "instrucoes_especiais": { "type": ["string", "null"] },
+    "scdp_info": { "type": ["string", "null"] },
+    "atualizado_em": { "type": "string", "format": "date-time" }
+  }
+}

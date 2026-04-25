@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sxcorp.com.br/hub/events/_envelope.json",
+  "title": "Envelope",
+  "description": "Envelope comum de qualquer evento canonico SX Hub.",
+  "type": "object",
+  "required": ["evento_id", "tipo", "ocorrido_em", "origem", "dados"],
+  "additionalProperties": false,
+  "properties": {
+    "evento_id": { "type": "string", "format": "uuid" },
+    "tipo": {
+      "type": "string",
+      "pattern": "^[a-z_]+\\.[a-z_]+\\.v[0-9]+$"
+    },
+    "ocorrido_em": { "type": "string", "format": "date-time" },
+    "origem": {
+      "type": "string",
+      "enum": [
+        "sx-desk",
+        "sx-flow",
+        "sx-hub",
+        "clickup-adapter",
+        "zoho-adapter"
+      ]
+    },
+    "trace_id": { "type": ["string", "null"], "format": "uuid" },
+    "dados": { "type": "object" }
+  }
+}

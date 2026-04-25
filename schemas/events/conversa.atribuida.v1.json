@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sxcorp.com.br/hub/events/conversa.atribuida.v1.json",
+  "title": "conversa.atribuida.v1",
+  "type": "object",
+  "required": ["evento_id", "tipo", "ocorrido_em", "origem", "dados"],
+  "additionalProperties": false,
+  "properties": {
+    "evento_id": { "type": "string", "format": "uuid" },
+    "tipo": { "const": "conversa.atribuida.v1" },
+    "ocorrido_em": { "type": "string", "format": "date-time" },
+    "origem": { "const": "sx-desk" },
+    "trace_id": { "type": ["string", "null"], "format": "uuid" },
+    "dados": {
+      "type": "object",
+      "required": ["conversa_id", "atribuido_a", "atribuido_por"],
+      "additionalProperties": false,
+      "properties": {
+        "conversa_id": { "type": "string", "format": "uuid" },
+        "atribuido_a": { "type": "string", "format": "uuid" },
+        "atribuido_por": { "type": "string", "format": "uuid" }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sxcorp.com.br/hub/events/documento.cancelado.v1.json",
+  "title": "documento.cancelado.v1",
+  "type": "object",
+  "required": ["evento_id", "tipo", "ocorrido_em", "origem", "dados"],
+  "additionalProperties": false,
+  "properties": {
+    "evento_id": { "type": "string", "format": "uuid" },
+    "tipo": { "const": "documento.cancelado.v1" },
+    "ocorrido_em": { "type": "string", "format": "date-time" },
+    "origem": { "const": "sx-flow" },
+    "trace_id": { "type": ["string", "null"], "format": "uuid" },
+    "dados": {
+      "type": "object",
+      "required": ["documento_id", "cancelado_em"],
+      "additionalProperties": false,
+      "properties": {
+        "documento_id": { "type": "string", "format": "uuid" },
+        "cancelado_em": { "type": "string", "format": "date-time" },
+        "motivo": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

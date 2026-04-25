@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sxcorp.com.br/hub/events/pedido.atualizado.v1.json",
+  "title": "pedido.atualizado.v1",
+  "type": "object",
+  "required": ["evento_id", "tipo", "ocorrido_em", "origem", "dados"],
+  "additionalProperties": false,
+  "properties": {
+    "evento_id": { "type": "string", "format": "uuid" },
+    "tipo": { "const": "pedido.atualizado.v1" },
+    "ocorrido_em": { "type": "string", "format": "date-time" },
+    "origem": { "type": "string", "enum": ["sx-desk", "sx-flow"] },
+    "trace_id": { "type": ["string", "null"], "format": "uuid" },
+    "dados": {
+      "type": "object",
+      "required": ["pedido_id", "campos_alterados"],
+      "additionalProperties": false,
+      "properties": {
+        "pedido_id": { "type": "string", "format": "uuid" },
+        "campos_alterados": {
+          "type": "object",
+          "additionalProperties": true,
+          "minProperties": 1
+        }
+      }
+    }
+  }
+}

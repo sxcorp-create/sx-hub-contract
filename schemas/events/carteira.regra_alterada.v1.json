@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sxcorp.com.br/hub/events/carteira.regra_alterada.v1.json",
+  "title": "carteira.regra_alterada.v1",
+  "description": "Regra de carteira mudou no ClickUp (lista 901325193934).",
+  "type": "object",
+  "required": ["evento_id", "tipo", "ocorrido_em", "origem", "dados"],
+  "additionalProperties": false,
+  "properties": {
+    "evento_id": { "type": "string", "format": "uuid" },
+    "tipo": { "const": "carteira.regra_alterada.v1" },
+    "ocorrido_em": { "type": "string", "format": "date-time" },
+    "origem": { "const": "clickup-adapter" },
+    "trace_id": { "type": ["string", "null"], "format": "uuid" },
+    "dados": {
+      "type": "object",
+      "required": ["cliente_id", "campos_alterados"],
+      "additionalProperties": false,
+      "properties": {
+        "cliente_id": { "type": "string", "pattern": "^[0-9]{14}$" },
+        "campos_alterados": {
+          "type": "object",
+          "additionalProperties": true,
+          "minProperties": 1
+        }
+      }
+    }
+  }
+}

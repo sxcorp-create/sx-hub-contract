@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sxcorp.com.br/hub/entities/cliente.json",
+  "title": "Cliente",
+  "description": "Cliente corporativo SX. CNPJ normalizado e a chave-mestre.",
+  "type": "object",
+  "required": [
+    "cliente_id",
+    "razao_social",
+    "sistema",
+    "status_contrato",
+    "vip",
+    "criado_em",
+    "atualizado_em"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "cliente_id": {
+      "type": "string",
+      "pattern": "^[0-9]{14}$",
+      "description": "CNPJ apenas com digitos, sem mascara"
+    },
+    "razao_social": { "type": "string", "minLength": 1 },
+    "nome_fantasia": { "type": ["string", "null"] },
+    "codigo_cliente": {
+      "type": ["string", "null"],
+      "description": "Codigo interno SX (ex: FIN-662)"
+    },
+    "sistema": {
+      "type": "string",
+      "enum": ["CORPORATE", "WTS", "ARGO", "TRAVEL_AGENT"]
+    },
+    "dono_carteira_id": {
+      "type": ["string", "null"],
+      "description": "membro_id do dono da carteira"
+    },
+    "regra_ciclo": {
+      "type": ["string", "null"],
+      "enum": [
+        "DIARIO",
+        "SEMANAL",
+        "DECENDIAL",
+        "QUINZENAL",
+        "MENSAL",
+        "VERIFICAR_PASTA",
+        null
+      ]
+    },
+    "taxa_agenciamento_brl": {
+      "type": ["string", "null"],
+      "pattern": "^-?[0-9]+\\.[0-9]{2}$",
+      "description": "Decimal serializado como string com 2 casas (BRL)"
+    },
+    "prazo_vencimento_dias": { "type": ["integer", "null"], "minimum": 0 },
+    "status_contrato": {
+      "type": "string",
+      "enum": ["ATIVO", "ENCERRADO", "SUSPENSO"]
+    },
+    "vip": { "type": "boolean" },
+    "criado_em": { "type": "string", "format": "date-time" },
+    "atualizado_em": { "type": "string", "format": "date-time" },
+    "referencias_externas": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "clickup_task_id": { "type": ["string", "null"] },
+        "zoho_account_id": { "type": ["string", "null"] },
+        "flow_internal_id": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

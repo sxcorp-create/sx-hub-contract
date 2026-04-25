@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sxcorp.com.br/hub/entities/pedido.json",
+  "title": "Pedido",
+  "description": "Operacao concreta solicitada pelo cliente. O que o consultor executa.",
+  "type": "object",
+  "required": [
+    "pedido_id",
+    "cliente_id",
+    "tipo",
+    "categoria",
+    "nivel_complexidade",
+    "status",
+    "criado_em",
+    "atualizado_em"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "pedido_id": { "type": "string", "format": "uuid" },
+    "cliente_id": { "type": "string", "pattern": "^[0-9]{14}$" },
+    "conversa_id": { "type": ["string", "null"], "format": "uuid" },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "COTACAO",
+        "RESERVA",
+        "EMISSAO_VOUCHER",
+        "EMISSAO_ETICKET",
+        "ALTERACAO",
+        "CANCELAMENTO",
+        "REEMBOLSO",
+        "FATURAMENTO",
+        "AJUSTE_FATURA",
+        "DUVIDA_GERAL",
+        "SUPORTE_POS_VENDA",
+        "FEEDBACK",
+        "SOLICITACAO_PAGAMENTO"
+      ]
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "AEREO_NACIONAL",
+        "AEREO_INTERNACIONAL",
+        "HOTEL_NACIONAL",
+        "HOTEL_INTERNACIONAL",
+        "RODOVIARIO",
+        "TRANSFER",
+        "LOCACAO_VEICULOS",
+        "SEGURO_VIAGEM",
+        "GRUPOS",
+        "GUIAMENTO",
+        "AVISO_FORNECEDORES",
+        "OUTROS_SERVICOS",
+        "OUTROS_ASSUNTOS"
+      ]
+    },
+    "nivel_complexidade": { "type": "string", "enum": ["N1", "N2", "N3"] },
+    "status": {
+      "type": "string",
+      "enum": [
+        "RECEBIDO",
+        "EM_ANALISE",
+        "EM_EXECUCAO",
+        "AGUARDANDO_CLIENTE",
+        "AGUARDANDO_FORNECEDOR",
+        "CONCLUIDO",
+        "CANCELADO"
+      ]
+    },
+    "atribuido_a": { "type": ["string", "null"], "format": "uuid" },
+    "prazo_em": { "type": ["string", "null"], "format": "date-time" },
+    "dados_especificos": {
+      "type": "object",
+      "description": "Payload livre por tipo (PNR, hotel code, valor estimado etc)",
+      "additionalProperties": true
+    },
+    "criado_em": { "type": "string", "format": "date-time" },
+    "atualizado_em": { "type": "string", "format": "date-time" },
+    "concluido_em": { "type": ["string", "null"], "format": "date-time" }
+  }
+}

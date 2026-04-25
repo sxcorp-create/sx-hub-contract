@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sxcorp.com.br/hub/events/cliente.atualizado.v1.json",
+  "title": "cliente.atualizado.v1",
+  "description": "Cliente teve campos alterados (publicado pelo ClickUp adapter).",
+  "type": "object",
+  "required": ["evento_id", "tipo", "ocorrido_em", "origem", "dados"],
+  "additionalProperties": false,
+  "properties": {
+    "evento_id": { "type": "string", "format": "uuid" },
+    "tipo": { "const": "cliente.atualizado.v1" },
+    "ocorrido_em": { "type": "string", "format": "date-time" },
+    "origem": { "const": "clickup-adapter" },
+    "trace_id": { "type": ["string", "null"], "format": "uuid" },
+    "dados": {
+      "type": "object",
+      "required": ["cliente_id", "campos_alterados"],
+      "additionalProperties": false,
+      "properties": {
+        "cliente_id": { "type": "string", "pattern": "^[0-9]{14}$" },
+        "campos_alterados": {
+          "type": "object",
+          "additionalProperties": true,
+          "minProperties": 1
+        }
+      }
+    }
+  }
+}

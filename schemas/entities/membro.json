@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sxcorp.com.br/hub/entities/membro.json",
+  "title": "Membro",
+  "description": "Pessoa do time SX (back-office, consultor, jurídico, admin).",
+  "type": "object",
+  "required": ["membro_id", "nome", "email", "papel", "ativo"],
+  "additionalProperties": false,
+  "properties": {
+    "membro_id": { "type": "string", "format": "uuid" },
+    "nome": { "type": "string", "minLength": 1 },
+    "email": { "type": "string", "format": "email" },
+    "papel": {
+      "type": "string",
+      "enum": [
+        "CEO",
+        "GERENCIA_OPERACIONAL",
+        "GERENCIA_FINANCEIRA",
+        "ANALISTA_FINANCEIRO",
+        "ASSISTENTE_FINANCEIRO",
+        "ASSISTENTE_ADMINISTRATIVO",
+        "JURIDICO",
+        "CONSULTOR",
+        "COMERCIAL",
+        "ADMIN_SISTEMA"
+      ]
+    },
+    "ativo": { "type": "boolean" },
+    "referencias_externas": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "clickup_user_id": { "type": ["string", "null"] },
+        "zoho_agent_id": { "type": ["string", "null"] },
+        "google_workspace_email": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

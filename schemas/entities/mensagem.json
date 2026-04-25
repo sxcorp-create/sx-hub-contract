@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sxcorp.com.br/hub/entities/mensagem.json",
+  "title": "Mensagem",
+  "description": "Item individual dentro de uma Conversa.",
+  "type": "object",
+  "required": [
+    "mensagem_id",
+    "conversa_id",
+    "direcao",
+    "remetente",
+    "destinatarios",
+    "corpo_texto",
+    "automatizada",
+    "criada_em"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "mensagem_id": { "type": "string", "format": "uuid" },
+    "conversa_id": { "type": "string", "format": "uuid" },
+    "direcao": { "type": "string", "enum": ["INBOUND", "OUTBOUND"] },
+    "remetente": { "type": "string" },
+    "destinatarios": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "corpo_texto": { "type": "string" },
+    "corpo_html": { "type": ["string", "null"] },
+    "anexos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["nome", "mime", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "nome": { "type": "string" },
+          "mime": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "tamanho_bytes": { "type": ["integer", "null"], "minimum": 0 }
+        }
+      }
+    },
+    "automatizada": {
+      "type": "boolean",
+      "description": "True quando gerada por agente IA"
+    },
+    "aprovada_por": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "membro_id do aprovador HITL. Obrigatorio se automatizada=true e direcao=OUTBOUND."
+    },
+    "criada_em": { "type": "string", "format": "date-time" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "automatizada": { "const": true },
+          "direcao": { "const": "OUTBOUND" }
+        }
+      },
+      "then": {
+        "required": ["aprovada_por"],
+        "properties": {
+          "aprovada_por": { "type": "string", "format": "uuid" }
+        }
+      }
+    }
+  ]
+}
